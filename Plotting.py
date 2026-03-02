@@ -76,6 +76,21 @@ plt.show()
 
 
 
+correlations = df[["Smoking","BMI","SleepHours","DiseaseStatus"]].corr()["DiseaseStatus"].drop("DiseaseStatus")
+
+plt.figure(figsize=(8,6))
+sns.barplot(x=correlations.index, y=correlations.values, color="gray")
+plt.title("Correlation with DiseaseStatus")
+plt.ylabel("Correlation Coefficient")
+plt.savefig("Correlation Coefficient.png")
+plt.show()
+
+
+
+
+
+
+
 
 plt.figure(figsize=(12,6))
 
@@ -167,14 +182,7 @@ plt.show()
 
 
 
-correlations = df[["Smoking","BMI","SleepHours","DiseaseStatus"]].corr()["DiseaseStatus"].drop("DiseaseStatus")
 
-plt.figure(figsize=(8,6))
-sns.barplot(x=correlations.index, y=correlations.values, color="gray")
-plt.title("Correlation with DiseaseStatus")
-plt.ylabel("Correlation Coefficient")
-plt.savefig("Correlation Coefficient.png")
-plt.show()
 
 
 
